@@ -23,7 +23,11 @@
     document.body.classList.toggle('break', mode === 'break');
     }
 
-    const timer = new Timer(render, () => {
+    const timer = new Timer((used) => {
+    if (mode === 'study') Statistics.addTime(used);
+    render();
+    }, () => {
+    if (mode === 'study') Statistics.addPomodoro();
     loadMode(mode === 'study' ? 'break' : 'study');
     });
 
