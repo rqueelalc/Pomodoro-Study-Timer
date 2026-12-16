@@ -1,0 +1,41 @@
+    const $ = (id) => document.getElementById(id);
+    let mode = 'study';
+
+    function getSeconds(id) {
+    const input = $(id);
+    const value = parseInt(input.value, 10);
+    const minutes = Math.min(Math.max(value, 1), Number(input.max)) || Number(input.defaultValue);
+    input.value = minutes;
+    return minutes * 60;
+    }
+
+    function loadMode(newMode) {
+    mode = newMode;
+    timer.load(getSeconds(mode === 'study' ? 'study-input' : 'break-input'));
+    }
+
+    function render() {
+    const min = String(Math.floor(timer.remaining / 60)).padStart(2, '0');
+    const sec = String(timer.remaining % 60).padStart(2, '0');
+    $('time').textContent = `${min}:${sec}`;
+    $('mode').textContent = mode === 'study' ? 'Estudio' : 'Descanso';
+    $('start').textContent = timer.running ? 'Pausar' : 'Iniciar';
+    document.body.classList.toggle('break', mode === 'break');
+    }
+
+    const timer = new Timer(render, () => {
+    loadMode(mode === 'study' ? 'break' : 'study');
+    });
+
+    $('start').addEventListener('click', () => {
+    timer.running ? timer.pause() : timer.start();
+    });
+    $('reset').addEventListener('click', () => loadMode(mode));
+    $('study-input').addEventListener('change', () => {
+    if (mode === 'study') loadMode(mode);
+    });
+    $('break-input').addEventListener('change', () => {
+    if (mode === 'break') loadMode(mode);
+    });
+
+    loadMode('study');
