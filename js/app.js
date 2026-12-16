@@ -1,17 +1,16 @@
     const $ = (id) => document.getElementById(id);
     let mode = 'study';
 
-    function getSeconds(id) {
+    function getMinutes(id) {
     const input = $(id);
     const value = parseInt(input.value, 10);
-    const minutes = Math.min(Math.max(value, 1), Number(input.max)) || Number(input.defaultValue);
-    input.value = minutes;
-    return minutes * 60;
+    if (!(value >= 1)) return Number(input.defaultValue);
+    return Math.min(value, Number(input.max));
     }
 
     function loadMode(newMode) {
     mode = newMode;
-    timer.load(getSeconds(mode === 'study' ? 'study-input' : 'break-input'));
+    timer.load(getMinutes(mode === 'study' ? 'study-input' : 'break-input') * 60);
     }
 
     function render() {
@@ -36,7 +35,17 @@
     timer.running ? timer.pause() : timer.start();
     });
 
-        $('finish').addEventListener('click', () => {
+    $('reset').addEventListener('click', () => loadMode(mode));
+
+    $('study-input').addEventListener('input', () => {
+    if (mode === 'study') loadMode(mode);
+    });
+
+    $('break-input').addEventListener('input', () => {
+    if (mode === 'break') loadMode(mode);
+    });
+
+    $('finish').addEventListener('click', () => {
     timer.pause();
     $('total-time').textContent = Statistics.formatTime();
     $('total-count').textContent = Statistics.count;
@@ -44,5 +53,5 @@
     Statistics.reset();
     loadMode('study');
     });
-    
+
     loadMode('study');
