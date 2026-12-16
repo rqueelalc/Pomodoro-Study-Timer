@@ -32,14 +32,17 @@
     });
 
     $('start').addEventListener('click', () => {
+    $('summary').hidden = true;
     timer.running ? timer.pause() : timer.start();
     });
-    $('reset').addEventListener('click', () => loadMode(mode));
-    $('study-input').addEventListener('change', () => {
-    if (mode === 'study') loadMode(mode);
-    });
-    $('break-input').addEventListener('change', () => {
-    if (mode === 'break') loadMode(mode);
-    });
 
+        $('finish').addEventListener('click', () => {
+    timer.pause();
+    $('total-time').textContent = Statistics.formatTime();
+    $('total-count').textContent = Statistics.count;
+    $('summary').hidden = false;
+    Statistics.reset();
+    loadMode('study');
+    });
+    
     loadMode('study');
