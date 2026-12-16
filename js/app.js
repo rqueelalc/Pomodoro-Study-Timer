@@ -1,3 +1,4 @@
+    // Conecta la página con el reloj y las estadísticas
     const $ = (id) => document.getElementById(id);
     let mode = 'study';
 
@@ -28,6 +29,7 @@
     }, () => {
     if (mode === 'study') Statistics.addPomodoro();
     loadMode(mode === 'study' ? 'break' : 'study');
+    timer.start(); // encadena la siguiente fase sin parar
     });
 
     $('start').addEventListener('click', () => {
