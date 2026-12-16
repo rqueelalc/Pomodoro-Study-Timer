@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <body>
+        <main>
+            <h1>Pomodoro Study Timer</h1>
+            <section id="settings">
+                <label>Estudio: 
+                <input type="number" id="study-input" value="25" min="1" max="180">
+                </label>
+                <label>Descanso (min)
+                <input type="number" id="break-input" value="5" min="1" max="60">
+                </label>
+            </section>
+
+            <p id="mode">Estudio:</p>
+            <p id="time">25:00</p>
+
+            <button id="start">Iniciar</button>
+            <button id="reset">Reiniciar</button>
+            <button id="finish">Finalizar</button>
+
+            <section id="summary" hidden>
+                <h2>Resumen de tu sesión:</h2>
+                <p>Tiempo estudiado: <strong id="total-time">0 min</strong></p>
+                <p>Pomodoros completos: <strong id="total-count">0</strong></p>
+            </section>
+        </main>
+    </body>
+</html>    
